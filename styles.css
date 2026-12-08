@@ -37,3 +37,56 @@ nav a:hover, .profile:hover { color: var(--accent); }
   .hero { grid-template-columns: 1fr; gap: 32px; padding: 48px 0; }
   .scan img { height: 245px; object-fit: contain; }
 }
+
+body {
+  background: radial-gradient(ellipse 70% 600px at 84% 7%, #15263d, transparent), var(--void);
+}
+.hero h1 em {
+  background: linear-gradient(110deg, #8fdcff, #ab9bff 75%, #edb1df);
+  background-clip: text;
+  color: transparent;
+}
+.scan { border-color: #38506c; box-shadow: 0 18px 60px #02081166; }
+.scan-field { position: relative; }
+.scan-field img { filter: hue-rotate(8deg); }
+.scan figcaption { align-items: center; gap: 8px; text-transform: uppercase; }
+.scan-control {
+  background: #16293b;
+  color: #bcf7e2;
+  border: 1px solid #466c68;
+  border-radius: 99px;
+  padding: 9px 13px;
+  font: 600 .8rem Inter, sans-serif;
+  cursor: pointer;
+}
+.ridge {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  border: 2px solid #bdffe8;
+  border-radius: 50%;
+  background: radial-gradient(circle, #d6fff0 0 3px, #102a3b99 4px);
+  box-shadow: 0 0 0 5px #73dfbd40;
+  cursor: crosshair;
+}
+:focus-visible { outline: 3px solid #ffda88; outline-offset: 3px; }
+.project { --card-accent: #89dfc2; }
+.project:nth-child(2) { --card-accent: #9fc2ff; }
+.project:nth-child(3) { --card-accent: #c8afff; }
+.project:nth-child(4) { --card-accent: #ffcb82; }
+.project-copy p, .open-project b { color: var(--card-accent); }
+.project:is(:hover,:focus-within) { border-color: var(--card-accent); }
+.project .shield, .project .bars b, .project .nodes { transition: transform .35s ease; }
+.project:is(:hover,:focus-within) .shield { transform: translate(-50%, -50%) rotate(45deg); }
+.project:is(:hover,:focus-within) .bars b { transform-origin: bottom; transform: scaleY(.75); }
+.project:is(:hover,:focus-within) .bars b:nth-child(even) { transform: scaleY(1.15); }
+.project:is(:hover,:focus-within) .nodes { transform: translate(-50%,-50%) scale(1.1); }
+@media (prefers-reduced-motion: no-preference) {
+  .ridge { animation: locate 1.6s ease-out infinite; }
+  @keyframes locate { to { box-shadow: 0 0 0 15px transparent; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .radar:after { animation: none; }
+  .project:is(:hover,:focus-within) { transform: none; }
+}

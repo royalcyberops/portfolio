@@ -26,7 +26,13 @@
           <p class="bio">I’m a BCA student in India building tools for cyber defense, exploring machine learning, and documenting what I learn.</p>
           <div class="actions"><a class="button" href="#work">Explore projects ↓</a><a class="profile" href="https://github.com/royalcyberops">GitHub profile ↗</a></div>
         </div>
-        <figure class="scan"><img src="fingerprint.webp" width="900" height="760" alt=""><figcaption><span>FIG. 01</span> DIGITAL FINGERPRINT</figcaption></figure>
+        <figure class="scan">
+          <div class="scan-field">
+            <img src="fingerprint.webp" width="900" height="760" alt="Illustrated fingerprint with curved blue ridges">
+            <button class="ridge" hidden aria-label="Mark highlighted ridge"></button>
+          </div>
+          <figcaption><span id="scan-status" role="status">Fingerprint lab</span><button class="scan-control">Find the ridges →</button></figcaption>
+        </figure>
       </section>
       <section id="work" class="work wrap">
         <div class="section-head"><p class="eyebrow">PROJECT INDEX</p><h2>Selected work</h2></div>
